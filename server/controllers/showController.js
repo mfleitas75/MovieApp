@@ -22,7 +22,7 @@ export const getNowPlayingMovies = async (req, res) => {
 // API to add a new show to the db
 export const addShow = async (req, res) => {
   try {
-    const { movieId, showInput, showPrice } = req.body;
+    const { movieId, showsInput, showPrice } = req.body;
 
     let movie = await Movie.findById(movieId);
 
@@ -60,7 +60,7 @@ export const addShow = async (req, res) => {
     }
 
     const showsToCreate = []
-    showInput.forEach(show => {
+    showsInput.forEach(show => {
         const showDate = show.date
         show.time.forEach(time => {
             const dateTimeString = `${showDate}T${time}`
