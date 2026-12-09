@@ -5,6 +5,7 @@ import connectDB from './config/db.js';
 import { clerkMiddleware } from '@clerk/express'
 import { serve } from "inngest/express";
 import { inngest, functions } from "./inngest/index.js"
+import showRouter from './routes/showRoutes.js';
 
 const app = express();
 const PORT = 3000;
@@ -20,5 +21,6 @@ app.use(clerkMiddleware())
 app.get('/', (req, res) => res.send('Server is live'))
 // Set up the "/api/inngest" (recommended) routes with the serve handler
 app.use("/api/inngest", serve({ client: inngest, functions }));
+app.use('/api/show', showRouter)
 
 app.listen(PORT, () => console.log(`Server listening at http://localhost:${PORT}`))
