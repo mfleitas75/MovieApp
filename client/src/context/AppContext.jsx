@@ -39,7 +39,7 @@ export const AppProvider = ({ children }) => {
     try {
       const { data } = await axios.get("/api/show/all");
 
-      if (data.sucess) {
+      if (data.success) {
         setShows(data.shows);
       } else {
         toast.error(data.message);
@@ -55,7 +55,7 @@ export const AppProvider = ({ children }) => {
         headers: { Authorization: `Bearer ${await getToken()}` },
       });
 
-      if (data.sucess) {
+      if (data.success) {
         setFavoriteMovies(data.movies);
       } else {
         toast.error(data.message);
