@@ -3,6 +3,7 @@ import { assets } from "../assets/assets";
 import { MenuIcon, SearchIcon, TicketPlus, XIcon } from "lucide-react";
 import { useState } from "react";
 import { useClerk, UserButton, useUser } from "@clerk/react";
+import { useAppContext } from "../context/AppContext";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -10,6 +11,8 @@ const Navbar = () => {
   const { openSignIn } = useClerk();
 
   const navigate = useNavigate();
+
+  const { favoriteMovies } = useAppContext();
 
   return (
     <div
@@ -64,14 +67,14 @@ const Navbar = () => {
         >
           Releases
         </Link>
-        <Link
+        {favoriteMovies.length > 0 && <Link
           onClick={() => {
             scrollTo(0, 0); setIsOpen(false);
           }}
           to="/favorites"
         >
           Favorites
-        </Link>
+        </Link>}
       </div>
 
       <div className="flex items-center gap-8">
